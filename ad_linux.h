@@ -30,7 +30,8 @@
 #endif
 
 #if defined(__sparc__) || defined (__arm__)        //Dummy for Sparc ..... F1ULQ
-#define ad_setsp(sp) register unsigned _esp asm("sp");_esp=(unsigned)(sp);
+// the ABI wants the stack pointer aligned to 8 bytes (varargs with double)
+#define ad_setsp(sp) register unsigned _esp asm("sp");_esp=((unsigned)(sp)) & ~7u;
 #endif
 
 #define MS_PER_TIC 55

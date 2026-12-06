@@ -62,7 +62,11 @@ void putf (char *format, ...)
   char *s = cbuf;
 
   va_start(argpoint, format);
+#ifdef __LINUX__
+  vsnprintf(cbuf, sizeof(cbuf), format, argpoint); // never write past cbuf
+#else
   vsprintf(cbuf, format, argpoint);
+#endif
   va_end(argpoint);
 #ifdef __FLAT__
   if (! stricmp(b->uplink, "NNTP")
