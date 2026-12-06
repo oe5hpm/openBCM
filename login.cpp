@@ -234,7 +234,7 @@ void putlogauszug (char *selektor)
     double rxfiles;
     int logins;
   } USERLOG;
-  static userlog_t *userlog = NULL;
+  userlog_t *userlog = NULL; // not static: one table per task
   char *buf;
   char call[CALLEN+1];
   char txbytes[9];
@@ -390,6 +390,11 @@ void putlogauszug (char *selektor)
     putf("Call      TXBytes    RXBytes    TXFiles    RXFiles     Logins\n");
     putf("--------------------------------------------------------------\n");
     userlog = (userlog_t*) t_malloc(sizeof(userlog_t) * MAXLOGSUM, "putlz");
+    if (! userlog)
+    {
+      t_free(logarr);
+      return;
+    }
     for (i = 0; i < tage; i++)
     {
       snprintf(logname, 19, LOGPATH "/%s.bcm", datestr(logtime, 9));
